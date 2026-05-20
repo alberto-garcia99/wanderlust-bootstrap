@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <!-- VERSION 5  -->
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap CSS -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+
+
+
+  <title>Wanderlust- Reservas de planes y viajes. </title>
+
+  <style>
+    
+
+    .nav-link.active {
+      text-decoration: underline #FF6B4A;
+     
+    }
+
+    .nav-link:hover {
+      color: #FF6B4A;
+    }
+
+    .book-now {
+      background-color: #FF6B4A;
+    }
+
+    h1 {
+      font-size: 50px;
+    }
+
+    .portada {
+      width: 100%;
+      height: 100vh;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-image: url(img/pexels-jose-valdivia-59598252-10557006.jpg);
+    }
+
+    .portada::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: rgba(73, 63, 52, 0.342);
+      z-index: 0;
+    }
+
+    .btn-explore {
+      background-color: #FF6B4A;
+      transition: all 300ms;
+    }
+
+    .btn-explore:hover {
+      background-color: #e94b27;
+      transform: translateY(-4px);
+      box-shadow: 2px 2px 2px 2px #e94b2769;
+
+    }
+
+    .btn-story {
+      border: 2px solid white;
+    }
+
+    .btn-story:hover {
+      border: 2px solid white;
+      background-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .caja-texto {
+      width: 50%;
+    }
+
+    .btn-destinations {
+      border: 1px solid #1A2E4A;
+    }
+
+    .btn-destinations:hover {
+      background-color: #1A2E4A;
+      color: white;
+    }
+
+    .enlaces-card {
+      color: black;
+      transition: all 400ms;
+    }
+
+    .card:hover .enlaces-card {
+      color: #FF6B4A;
+    }
+
+    .flecha-enlace {
+      transition: transform 300ms;
+    }
+
+    .card:hover .flecha-enlace {
+      transform: translateX(3px);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 10px 10px 1px #949391;
+    }
+
+    .card {
+      transition: all 400ms;
+    }
+
+    .card img {
+      transition: all 400ms;
+      max-height: 220px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+
+    .card:hover img {
+      transform: scale(1.05);
+
+    }
+
+    .caja {
+      width: 50px;
+      height: 50px;
+      border-radius: 5px;
+      background-color: #f5baad;
+    }
+
+    .bi {
+      color: #FF6B4A;
+      font-size: 20px;
+    }
+
+
+    #banner-img {
+      background-image: url(img/patagonia.jpg);
+      width: 100%;
+      min-height: 300px;
+      border-radius: 30px;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    .pop-offer {
+      background-color: #FF6B4A;
+      width: 120px;
+      text-align: center;
+    }
+
+    .card-title {
+      color: #1A2E4A;
+    }
+
+    .btn-reserva {
+      background-color: #1A2E4A;
+    }
+
+    .btn-reserva:hover {
+      background-color: #e94b27;
+    }
+
+    .puntuacion {
+      font-size: 12px;
+    }
+
+    .sec-form {
+      background-color: #1A2E4A;
+    }
+
+    .btn-rquest {
+      background-color: #e94b27;
+      transition: all 300ms;
+    }
+
+    .btn-rquest:hover {
+      background-color: #ef380f;
+      transform: translateY(-4px);
+    }
+
+    .btn-footer{
+      background-color: #a4bbdb89;
+      border-radius: 100%;
+      width: 30px;
+      margin: 2px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .btn-footer:hover{
+      background-color: #FF6B4A;
+    }
+
+    
+
+  
+
+
+    @media (max-width: 768px) {
+      .caja-texto {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#navbarNav">
+  <a href="#contenido-principal" class="visually-hidden-focusable">Saltar al contenido principal</a>
+  <div class="container-fluid p-0">
+    <header class="p-0 sticky-top" role="banner">
+      <nav class="navbar navbar-expand-lg bg-body-tertiary text-bg-light">
+        <div class="container-fluid ps-4 pe-4">
+          <a class="navbar-brand" href="#" style="color: #1A2E4A;">
+            <img src="img/iconopapanoel.png" alt="" width="30">
+            Wanderlust
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#Destinations">Destinations</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#tours">Tours</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#about">About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link " href="#reviews">Reviews</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link btn-explore rounded-pill text-white text-center" href="#book"
+                  style="max-width: 150px;">Book
+                  Now</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="p-0" id="contenido-principal" aria-label="Portada">
+        <div class=" portada position-relative p-0">
+          <div class="position-absolute top-50 start-0 translate-middle-y ps-5  caja-texto ">
+            <h1 class="text-white">Discover the world, one journey at a time.</h1>
+            <p class="text-white fs-5">Handcrafted itineraries, small-group tours, and once-in-a-lifetime escapes —
+              guided by locals who actually live there.</p>
+            <div>
+              <button class="btn btn-explore rounded-pill text-white">Explore tours</button>
+              <button class="btn btn-story rounded-pill text-white">Watch Our Story</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mt-5" aria-labelledby="sectionPortada" id="Destinations">
+        <div class="d-flex justify-content-between align-items-center m-5">
+          <div>
+
+            <small class="text-uppercase" style="color: #e94b27;">Featured Destinations</small>
+            <h2 style="color: #1A2E4A; font-size: 45px;" id="sectionPortada">Places worth packing for.</h2>
+          </div>
+          <button type="button" class="btn btn-white rounded-pill btn-destinations p-2">View all Destinations</button>
+
+        </div>
+
+        <div class="container">
+          <div class="row justify-content-center gx-4">
+
+            <div class="col-12 col-md-4 mt-4">
+              <div class="card overflow-hidden  p-0 position-relative h-100">
+                <img src="img/playa1.jpg" class="card-img-top" alt="Santorini Sunsets">
+                <div class="card-body">
+                  <h3 class="card-title fs-5">Santorini Sunsets</h3>
+                  <p class="card-text">White-washed cliffs, caldera views, and seven days of slow Greek mornings on the
+                    island that quietly stole the Mediterranean.</p>
+                  <a href="#" class="text-decoration-none enlaces-card">View itinerary <span
+                      class=" flecha-enlace d-inline-block">🠪</span></a>
+                </div>
+                <div class="position-absolute top-0 end-0 rounded-pill bg-light p-1 m-2">
+                  $1,299 / trip
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4  mt-4">
+              <div class="card overflow-hidden  p-0 position-relative h-100">
+                <img src="img/playa2.jpg" class="card-img-top" alt="Kyoto in Bloom">
+                <div class="card-body">
+                  <h3 class="card-title fs-5">Kyoto in Bloom</h3>
+                  <p class="card-text">Cherry blossoms, hidden temples, and tea houses tucked down lanes the tour buses
+                    can't reach. Ten days, one quiet revelation a day.</p>
+                  <a href="#" class="text-decoration-none enlaces-card">View itinerary
+                    <span class="flecha-enlace d-inline-block">🠪</span></a>
+                </div>
+                <div class="position-absolute top-0 end-0 rounded-pill bg-light p-1 m-2">
+                  $1,899 / trip
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4 mt-4">
+              <div class="card overflow-hidden p-0 position-relative h-100">
+                <img src="img/playa3.jpg" class="card-img-top p-0" alt="Banff Wild Trails">
+                <div class="card-body">
+                  <h3 class="card-title fs-5">Banff Wild Trails</h3>
+                  <p class="card-text">Glacial lakes the colour of a postcard you'd accuse of editing, plus the kind of
+                    mountain quiet that resets a nervous system.</p>
+                  <a href="#" class="text-decoration-none enlaces-card">View itinerary <span
+                      class="flecha-enlace d-inline-block">🠪</span></a>
+                </div>
+                <div class="position-absolute top-0 end-0 rounded-pill bg-light p-1 m-2">
+                  $1,599 / trip
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <section id="about" class="mt-5 mb-5 " style="background-color: #F6F8FB; padding-top: 30px;">
+        <div class="d-flex justify-content-between align-items-center m-5">
+          <div>
+            <small class="text-uppercase" style="color: #e94b27;">Why Wanderlust</small>
+            <h2 style="color: #1A2E4A; font-size: 45px;">Travel that earns the photos.</h2>
+            <p class="caja-texto" style="color: rgb(83, 83, 83); font-size: 18px;">We don't sell sightseeing. We design
+              small, considered trips with the people who already call the place home.</p>
+          </div>
+        </div>
+        <div class="container">
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 justify-content-center align-items-center">
+            <div class="col ">
+              <div class="caja d-flex justify-content-center align-items-center mb-4"  aria-hidden="true">
+                <i class="bi bi-apple"></i>
+              </div>
+              <h3 class="fs-5">Local Expert Guides</h3>
+              <p class="text-secondary">Every itinerary is co-built with a guide who lives in the region. No scripts, no
+                tourist loops.</p>
+            </div>
+
+            <div class="col">
+              <div class="caja d-flex justify-content-center align-items-center mb-4"  aria-hidden="true"> 
+                <i class="bi bi-vimeo"></i>
+              </div>
+              <h3 class="fs-5 ">Honest, Best Prices</h3>
+              <p class="text-secondary">One transparent quote covering stays, transport, and the meals that matter. No
+                hidden upsells.</p>
+            </div>
+
+            <div class="col">
+              <div class="caja d-flex justify-content-center align-items-center mb-4"  aria-hidden="true">
+                <i class="bi bi-backpack3-fill"></i>
+              </div>
+              <h3 class="fs-5">24/7 Trip Support</h3>
+              <p class="text-secondary">A real human on the other end of the phone in 11 time zones, anytime the plan
+                changes mid-flight.</p>
+            </div>
+
+            <div class="col">
+              <div class="caja d-flex justify-content-center align-items-center mb-4"  aria-hidden="true">
+                <i class="bi bi-bicycle"></i>
+              </div>
+              <h3 class="fs-5">Trusted by 10,000+</h3>
+              <p class="text-secondary">Twelve years, six continents, and a 4.9-star average across every itinerary
+                we've ever shipped.</p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="">
+
+        <div class="container">
+          <article id="banner-img" class=" d-flex flex-column flex-md-row align-items-md-center  justify-content-between p-5">
+            <div class="d-flex flex-column">
+              <div class="rounded-pill text-white pop-offer p-1">Limited offer</div>
+              <h3 class="text-white">Summer Sale — 30% off select tours.</h3>
+              <p class="text-white">Lock in next summer at this year's price. Offer ends June 30, deposits start at $99.
+              </p>
+            </div>
+            <div>
+              <button class="btn btn-explore rounded-pill text-white">Claim the offer</button>
+            </div>
+          </article>
+        </div>
+
+      </section>
+
+      <section class="mb-5" aria-labelledby="popularTours" id="tours">
+
+        <div class="d-flex align-items-center justify-content-between   m-5">
+          <div>
+            <small class="text-uppercase" style="color: #e94b27;" id="popularTours">Popular Tours</small>
+            <h2 style="color: #1A2E4A; font-size: 45px;">The trips that keep coming back.</h2>
+          </div>
+          <button type="button" class="btn btn-white rounded-pill btn-destinations p-2">View all Destinations</button>
+
+        </div>
+        <div class="container">
+
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+
+            <div class="col">
+              <div class="card h-100 overflow-hidden">
+                <img src="img/Iceland Northern Lights.avif" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h5 class="card-title">Iceland Northern Lights</h5>
+                  <img src="img/estrella.png" alt="" class="" style="width: 60px;"><span
+                    class="text-secondary ms-2 puntuacion"> 4.9 (187)</span>
+                </div>
+                <div class="card-footer d-flex justify-content-between align-items-center">
+                  <p class="align-middle m-0">$2,199 <small>/person</small></p>
+                  <button class="btn rounded-pill btn-reserva text-white" aria-label="Reservar en Iceland Northern Lights">Book now</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="card h-100 overflow-hidden">
+                <img src="img/BaliBeach.avif" class="card-img-top" alt="Bali Beach Escape">
+                <div class="card-body">
+                  <h5 class="card-title">Bali Beach Escape</h5>
+                  <img src="img/estrella.png" alt="" class="" style="width: 60px;"><span
+                    class="text-secondary ms-2 puntuacion"> 4.9 (187)</span>
+                </div>
+                <div class="card-footer d-flex justify-content-between align-items-center">
+                  <p class="align-middle m-0">$2,199 <small>/person</small></p>
+                  <button class="btn rounded-pill btn-reserva text-white" aria-label="Reservar en Bali Beach Escape">Book now</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="card h-100 overflow-hidden">
+                <img src="img/PatagoniaTrek.avif" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h5 class="card-title">Patagonia Trek</h5>
+                  <img src="img/estrella.png" alt="" class="" style="width: 60px;"><span
+                    class="text-secondary ms-2 puntuacion"> 4.9 (187)</span>
+                </div>
+                <div class="card-footer d-flex justify-content-between align-items-center">
+                  <p class="align-middle m-0">$2,199 <small>/person</small></p>
+                  <button class="btn rounded-pill btn-reserva text-white" aria-label="Reservar en Patagonia Trek">Book now</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="card h-100 overflow-hidden">
+                <img src="img/Moroccan.avif" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h5 class="card-title">Moroccan Sahara</h5>
+                  <img src="img/estrella.png" alt="" class="" style="width: 60px;"><span
+                    class="text-secondary ms-2 puntuacion"> 4.9 (187)</span>
+                </div>
+                <div class="card-footer d-flex justify-content-between align-items-center">
+                  <p class="align-middle m-0">$2,199 <small>/person</small></p>
+                  <button class="btn rounded-pill btn-reserva text-white" aria-label="Reservar en Moroccan Sahara">Book now</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="card h-100 overflow-hidden">
+                <img src="img/Vietnam.avif" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h5 class="card-title">Vietnam Coastal Run</h5>
+                  <img src="img/estrella.png" alt="" class="" style="width: 60px;"><span
+                    class="text-secondary ms-2 puntuacion"> 4.9 (187)</span>
+                </div>
+                <div class="card-footer d-flex justify-content-between align-items-center">
+                  <p class="align-middle m-0">$2,199 <small>/person</small></p>
+                  <button class="btn rounded-pill btn-reserva text-white">Book now</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="card h-100 overflow-hidden">
+                <img src="img/PeruInca.avif" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h5 class="card-title">Peru Inca Trail</h5>
+                  <img src="img/estrella.png" alt="" class="" style="width: 60px;"><span
+                    class="text-secondary ms-2 puntuacion"> 4.9 (187)</span>
+                </div>
+                <div class="card-footer d-flex justify-content-between align-items-center">
+                  <p class="align-middle m-0">$2,199 <small>/person</small></p>
+                  <button class="btn rounded-pill btn-reserva text-white">Book now</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      
+
+      <section id="book" class="sec-form d-flex flex-column flex-md-row p-5" >
+
+        <div class="p-4">
+          <small class="text-uppercase" style="color: #f77c61;" >Reserve your trip</small>
+          <h2 style="color: #ffffff; font-size: 45px;">Tell us where you're dreaming of.</h2>
+          <p class="text-white">A trip designer replies within one business day with a draft itinerary and a transparent
+            quote. No commitment, no auto-enrolled newsletter.</p>
+        </div>
+        <div class="bg-light rounded p-4">
+          <form class="row g-3 needs-validation" novalidate aria-label="Formulario de solicitud de viaje">
+            <div class="col-md-6">
+              <label for="inputName" class="form-label">Full name</label>
+              <input type="text" class="form-control" id="inputName" required aria-required="true">
+              <div class="invalid-feedback">
+                Please provide your full name.
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label for="inputEmail" class="form-label">Email address</label>
+              <input type="email" class="form-control" id="inputEmail" required aria-required="true">
+              <div class="invalid-feedback">
+                Please provide a valid email address.
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label for="inputDestination" class="form-label">Destination</label>
+              <select name="destination" id="inputDestination" class="form-select" required aria-required="true">
+                <option value="">Choose a destination...</option>
+                <option value="ronda">Ronda</option>
+              </select>
+              <div class="invalid-feedback">
+                Please select a destination.
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label for="inputDate" class="form-label">Travel date</label>
+              <input type="date" class="form-control" id="inputDate" required aria-required="true">
+              <div class="invalid-feedback">
+                Please select a travel date.
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label for="inputTravelers" class="form-label">Number of travelers</label>
+              <select name="travelers" id="inputTravelers" class="form-select" required aria-required="true">
+                <option value="">Choose...</option>
+                <option value="2">2</option>
+              </select>
+              <div class="invalid-feedback">
+                Please select the number of travelers.
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label for="inputBudget" class="form-label">Budget per person</label>
+              <select id="inputBudget" name="budget" class="form-select" required aria-required="true">
+                <option value="">Choose...</option>
+                <option value="budget">...</option>
+              </select>
+              <div class="invalid-feedback">
+                Please select a budget range.
+              </div>
+            </div>
+            <div>
+              <label for="specialRequests">Special requests</label>
+              <textarea name="specialRequests" id="specialRequests" class="form-control"></textarea>
+            </div>
+
+
+            <div class="col-12 d-flex justify-content-between">
+              <span class="text-secondary" style="font-size: 12px;">We reply within 1 business day · No spam,
+                ever.</span>
+              <button type="submit" class="btn text-white rounded-pill btn-rquest">Send my request <span
+                  class=" flecha-enlace d-inline-block">🠪</span></button>
+            </div>
+          </form>
+        </div>
+
+      </section>
+      
+      <section id="reviews" class="mt-5 mb-5">
+        <div class="container">
+          <div class="text-center mb-5">
+            <small class="text-uppercase" style="color: #e94b27;">Testimonials</small>
+            <h2 style="color: #1A2E4A; font-size: 45px;">What our travelers say.</h2>
+          </div>
+          <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="col">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                  <img src="img/estrella.png" alt="5 estrellas" style="width: 80px;" class="mb-3">
+                  <p class="card-text text-secondary">"The Northern Lights tour was absolutely magical. Our local guide knew exactly where to go to avoid the crowds."</p>
+                  <p class="fw-bold mb-0" style="color: #1A2E4A;">Sarah M.</p>
+                  <small class="text-muted">Iceland Northern Lights</small>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                  <img src="img/estrella.png" alt="5 estrellas" style="width: 80px;" class="mb-3">
+                  <p class="card-text text-secondary">"Banff exceeded every expectation. The trails, the lakes, the quiet — Wanderlust planned every detail perfectly."</p>
+                  <p class="fw-bold mb-0" style="color: #1A2E4A;">Carlos R.</p>
+                  <small class="text-muted">Banff Wild Trails</small>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                  <img src="img/estrella.png" alt="5 estrellas" style="width: 80px;" class="mb-3">
+                  <p class="card-text text-secondary">"From the tea houses in Kyoto to the cherry blossoms, every day felt like a page from a travel magazine. Unforgettable."</p>
+                  <p class="fw-bold mb-0" style="color: #1A2E4A;">Emma L.</p>
+                  <small class="text-muted">Kyoto in Bloom</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="border-top border-secondary border-opacity-25" style="background-color: #1A2E4A;">
+        <div class="container py-5">
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-5 g-4">
+
+            <div class="col">
+              <a href="#" class="d-flex align-items-center mb-3 text-decoration-none text-white">
+                <img src="img/iconopapanoel.png" alt="" width="30" class="me-2">
+                Wanderlust
+              </a>
+              <p class="text-white-50" style="font-size: 14px;">Handcrafted itineraries and small-group tours guided by locals who call the place home.</p>
+              <div class="d-flex gap-1 mt-3">
+                <a href="#" class="btn-footer d-inline-flex justify-content-center align-items-center text-decoration-none text-white" aria-label="Facebook">FB</a>
+                <a href="#" class="btn-footer d-inline-flex justify-content-center align-items-center text-decoration-none text-white" aria-label="Instagram">IG</a>
+                <a href="#" class="btn-footer d-inline-flex justify-content-center align-items-center text-decoration-none text-white" aria-label="Twitter / X">X</a>
+                <a href="#" class="btn-footer d-inline-flex justify-content-center align-items-center text-decoration-none text-white" aria-label="YouTube">YT</a>
+              </div>
+            </div>
+
+            <div class="col">
+              <h5 class="text-white fs-6">Destinations</h5>
+              <ul class="nav flex-column">
+                <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">Santorini Sunsets</a></li>
+                <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">Kyoto in Bloom</a></li>
+                <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">Banff Wild Trails</a></li>
+                <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">All destinations</a></li>
+              </ul>
+            </div>
+
+            <div class="col">
+              <h5 class="text-white fs-6">Popular Tours</h5>
+              <ul class="nav flex-column">
+                <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">Iceland Northern Lights</a></li>
+                <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">Bali Beach Escape</a></li>
+                <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">Patagonia Trek</a></li>
+                <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">All tours</a></li>
+              </ul>
+            </div>
+
+            <div class="col">
+              <h5 class="text-white fs-6">Company</h5>
+              <ul class="nav flex-column">
+                <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">About Us</a></li>
+                <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">Reviews</a></li>
+                <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">Book Now</a></li>
+                <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">Contact</a></li>
+              </ul>
+            </div>
+
+            <div class="col">
+              <h5 class="text-white fs-6">Support</h5>
+              <ul class="nav flex-column">
+                <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">FAQs</a></li>
+                <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">Terms &amp; Conditions</a></li>
+                <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">Privacy Policy</a></li>
+                <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white-50">Cancellation Policy</a></li>
+              </ul>
+            </div>
+
+          </div>
+
+          <div class="border-top border-secondary border-opacity-25 mt-4 pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <p class="text-white-50 mb-2 mb-md-0" style="font-size: 14px;">&copy; 2025 Wanderlust. All rights reserved.</p>
+            
+          </div>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+
+  <!-- Optional JavaScript; choose one of the two! -->
+
+  <!-- Option 1: Bootstrap Bundle with Popper -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Example starter JavaScript for disabling form submissions if there are invalid fields
+    (() => {
+      'use strict'
+
+      // Fetch all the forms we want to apply custom Bootstrap validation styles to
+      const forms = document.querySelectorAll('.needs-validation')
+
+      // Loop over them and prevent submission
+      Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+          if (!form.checkValidity()) {
+            event.preventDefault()
+            event.stopPropagation()
+          }
+
+          form.classList.add('was-validated')
+        }, false)
+      })
+    })()
+  </script>
+  <!-- Option 2: Separate Popper and Bootstrap JS -->
+  <!--
+    <script src="js/popper.min.js"></script>
+     <script src="js/bootstrap.min.js"></script>
+    -->
+</body>
+
+</html>
